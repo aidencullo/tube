@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tube — Watch, Upload, Stream</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="left">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <a class="logo" href="#" onclick="goHome();return false;">
+      <span class="logo-badge">▶</span><span class="logo-text">Tube</span><sup class="logo-sup">beta</sup>
+    </a>
+  </div>
+  <div class="search-wrap">
+    <input id="searchInput" type="text" placeholder="Search" autocomplete="off">
+    <button class="search-btn" onclick="doSearch()" aria-label="Search">🔍</button>
+  </div>
+  <div class="right">
+    <button class="pill-btn" onclick="openUpload()">＋ Create</button>
+    <button class="icon-btn" title="Notifications" onclick="toast('No new notifications yet — this is a mockup')">🔔</button>
+    <span class="avatar" title="Aiden">A</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <button class="side-item active" onclick="filterCategory('All', this)">🏠 Home</button>
+    <button class="side-item" onclick="toast('Shorts are coming soon in this mockup')">⚡ Shorts</button>
+    <button class="side-item" onclick="filterCategory('All', this); toast('Showing all subscriptions for now')">📺 Subscriptions</button>
+    <hr>
+    <button class="side-item" onclick="showMyVideos()">🎬 My videos</button>
+    <button class="side-item" onclick="toast('History is stored locally in this mockup')">🕐 History</button>
+    <button class="side-item" onclick="toast('Liked videos are stored locally in this mockup')">👍 Liked videos</button>
+    <hr>
+    <p class="side-label">SUBSCRIPTIONS</p>
+    <div id="subList"></div>
+    <hr>
+    <p class="side-note">Nascent mockup v0.1<br>Videos stream from public samples. No server yet — see README for how real storage would work.</p>
+  </nav>
+
+  <main class="main">
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="videoGrid"></div>
+      <div class="how">
+        <h3>How does Tube store videos?</h3>
+        <p><b>Right now, it doesn't — not really.</b> This v0.1 is a static frontend on GitHub Pages. The videos below are public sample MP4s streamed straight from Google's sample bucket, and anything you "upload" only plays in your own browser from the file you picked.</p>
+        <p>A real version would need: <b>1)</b> Upload → object storage (S3 / Cloudflare R2), <b>2)</b> Transcoding to multiple resolutions (ffmpeg / MediaConvert), <b>3)</b> A database for titles, views &amp; comments, <b>4)</b> A CDN in front of it all. That's the next step after this mockup proves the UI.</p>
+      </div>
+    </div>
+
+    <!-- WATCH VIEW -->
+    <div id="watchView" style="display:none">
+      <button class="back-btn" onclick="goHome()">← Back to Home</button>
+      <div class="watch-layout">
+        <div class="watch-main">
+          <video id="player" controls autoplay playsinline></video>
+          <h1 id="watchTitle"></h1>
+          <div class="channel-row">
+            <span class="avatar big" id="watchAvatar">A</span>
+            <div class="channel-meta">
+              <b id="watchChannel"></b>
+              <span id="watchSubs"></span>
+            </div>
+            <button class="sub-btn" id="subBtn" onclick="toggleSub()">Subscribe</button>
+            <div class="actions">
+              <button id="likeBtn" onclick="toggleLike()">👍 <span id="likeCount">0</span></button>
+              <button onclick="toggleSave()">🔖 Save</button>
+              <button onclick="shareVideo()">↗ Share</button>
+            </div>
+          </div>
+          <div class="desc" id="watchDesc"></div>
+
+          <h3 id="commentCount">Comments</h3>
+          <div class="comment-form">
+            <span class="avatar">A</span>
+            <input id="commentInput" placeholder="Add a comment..." onkeydown="if(event.key==='Enter') addComment()">
+            <button onclick="addComment()">Comment</button>
+          </div>
+          <div id="comments"></div>
+        </div>
+        <aside class="upnext">
+          <h3>Up next</h3>
+          <div id="upNext"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="modal-backdrop" id="uploadModal" style="display:none" onclick="if(event.target===this) closeUpload()">
+  <div class="modal">
+    <h2>Upload a video</h2>
+    <p class="muted">Mock upload — your file stays in your browser, it isn't sent to a server yet.</p>
+    <label class="drop" for="fileInput">📁 Choose a video file (.mp4, .mov, .webm)</label>
+    <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="previewFile(this)">
+    <div id="filePreview" class="muted"></div>
+    <input id="uploadTitle" placeholder="Title (e.g. My first Tube video)">
+    <input id="uploadChannel" placeholder="Channel name" value="Aiden">
+    <div class="modal-actions">
+      <button class="ghost" onclick="closeUpload()">Cancel</button>
+      <button class="primary" onclick="publishUpload()">Publish to Tube</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
