@@ -10,15 +10,16 @@ Live: https://aidencullo.github.io/tube/ (once GitHub Pages is enabled)
 
 - `index.html` — layout: top bar, sidebar, home grid, watch page, upload modal
 - `style.css` — YouTube-like styling (white, red accent, rounded thumbnails)
-- `app.js` — 12 sample videos, search + category filters, watch / up-next,
+- `app.js` — 10 sample videos, search + category filters, watch / up-next,
   likes, subscribe, comments, local-only upload via `URL.createObjectURL`
 
 ## How videos are "stored" right now
 
 They aren't — not on a server.
 
-- Sample videos are public MP4s streamed straight from Google's sample
-  bucket (`commondatastorage.googleapis.com/gtv-videos-bucket/sample/`):
+- Sample videos are free Blender open movies streamed straight from
+  Internet Archive (archive.org) — the old Google sample bucket now
+  returns 403, which left the player black:
   Big Buck Bunny, Sintel, Tears of Steel, Elephants Dream, etc.
 - Thumbnails are placeholder images from picsum.photos.
 - Uploads never leave your browser. Picking a file creates a local object
